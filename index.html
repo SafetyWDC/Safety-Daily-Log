@@ -595,7 +595,7 @@ function rebuildHeadcount(savedHC) {
             parentTr.innerHTML = `
                 <td class="td-trade" style="cursor:pointer${isCustom?';color:#d97706':''}">
                     <span class="toggle-company-btn" style="display:inline-block;width:16px;font-size:0.7rem">▶</span>
-                    ${company.name} <span style="color:#9ca3af;font-size:0.65rem;font-weight:400">${company.trades.join(', ')}</span>
+                    ${company.trades.join(', ')} <span style="color:#9ca3af;font-size:0.65rem;font-weight:400">${company.name}</span>
                 </td>
                 ${getAllSites().map(site => {
                     return `<td class="text-center"><span class="hc-subtotal text-xs font-bold" data-company="${company.name}" data-site="${site}" style="color:#6b7280"></span></td>`;
@@ -631,7 +631,7 @@ function rebuildHeadcount(savedHC) {
             if (company.wdc) tr.className = 'wdc-row';
             tr.innerHTML = `
                 <td class="${company.wdc?'td-wdc':'td-trade'}" style="${isCustom?'color:#d97706':''}">
-                    ${company.name} <span style="color:#9ca3af;font-size:0.65rem;font-weight:400">${trade}</span>
+                    ${trade} <span style="color:#9ca3af;font-size:0.65rem;font-weight:400">${company.name}</span>
                 </td>
                 ${getAllSites().map(site => {
                     const id = `hc-${site}-${cSlug}-${tSlug}`;
