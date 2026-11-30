@@ -1813,7 +1813,8 @@ function loadData() {
     permitsToLoad.forEach(x=>addWorkPermitItem(x));
     if(data&&data.observations){
         document.getElementById('additional-observations-container').innerHTML='';
-        JSON.parse(data.observations).forEach(o=>addObservationItem(o));
+        const isSameDayObs = data.checklistDate === today;
+        JSON.parse(data.observations).filter(o=>isSameDayObs||o.obsStatus==='pending').forEach(o=>addObservationItem(o));
     }
     // ✅ FIX: siempre cargar crane/equipo guardado sin importar la fecha, para no perder serial/color
     const isSameDay = data && data.checklistDate === today;
